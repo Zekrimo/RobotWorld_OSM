@@ -53,6 +53,8 @@ user.
 
     cd linux
 
+    chmod +x ../configure
+
     ../configure --with-cxx=17
 
     make -j4 2>&1 | tee build.log
@@ -66,6 +68,20 @@ Notes:
 
 -   If wxWidgets isn't installed in the default location (not build with the `install` option) use the
     `--with-wx-config=<path_to_wx_config_file>` command line option. The "`<path_to_wx_config_file>`" is the full path of the file `wx-config` file *including the file name*. If the installation manual was used,  the location should be "`~/sources/wxWidgets-x.x.x/build-linux/wx-config`". Run "`../configure --help`" for details on command line options.
+
+
+Running the program
+-----------
+
+To run the program we start to instances so they can communicate with eachother. For example, i use the following:
+
+    ./src/robotworld -local_port=55555 -remote_port=55556
+
+and in another terminal:
+
+        ./src/robotworld -local_port=55556 -remote_port=55555
+
+Next, we press on 'Start listening' on both instances of the simulation. This will instanciate the communication. We can populate the world by clicking on 'populate'. Try this on both clients. On one client more the robot and the goal to a different location. When can then press 'send message' to synchronise the worlds between the two simulations. We can then press 'Start' on one client to start both of the robots. We can see the code for collision detection in action.
 
 ### Compilation on Windows
 
